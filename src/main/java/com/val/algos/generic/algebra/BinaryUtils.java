@@ -5,7 +5,7 @@ package com.val.algos.generic.algebra;
  */
 public class BinaryUtils {
 
-    public static long binary(long number, long degree, BinaryStepAction<Long> action) {
+    public static long binary(long number, long degree, LongBinaryStepAction action) {
         long result = action.zeroResult();
         while(degree > 0) {
             if((degree & 1) == 1) {
@@ -35,24 +35,30 @@ public class BinaryUtils {
         T zeroResult();
     }
 
+    public interface LongBinaryStepAction {
+        long nextNumber(long number);
+        long operator(long result, long number);
+        long zeroResult();
+    }
+
     /**
      * Creates Long pow action for binary calculations
      * @return long pow action
      */
-    public static BinaryStepAction<Long> createLongPowAction() {
-        return new BinaryStepAction<Long>() {
+    public static LongBinaryStepAction createLongPowAction() {
+        return new LongBinaryStepAction() {
             @Override
-            public Long nextNumber(Long number) {
+            public long nextNumber(long number) {
                 return number * number;
             }
 
             @Override
-            public Long operator(Long result, Long number) {
+            public long operator(long result, long number) {
                 return result * number;
             }
 
             @Override
-            public Long zeroResult() {
+            public long zeroResult() {
                 return 1L;
             }
         };
@@ -63,20 +69,20 @@ public class BinaryUtils {
      * @param mod is mod
      * @return Long Pow Action by mod
      */
-    public static BinaryStepAction<Long> createLongPowAction(final long mod) {
-        return new BinaryStepAction<Long>() {
+    public static LongBinaryStepAction createLongPowAction(final long mod) {
+        return new LongBinaryStepAction() {
             @Override
-            public Long nextNumber(Long number) {
+            public long nextNumber(long number) {
                 return (number * number) % mod;
             }
 
             @Override
-            public Long operator(Long result, Long number) {
+            public long operator(long result, long number) {
                 return (result * number) % mod;
             }
 
             @Override
-            public Long zeroResult() {
+            public long zeroResult() {
                 return 1L;
             }
         };
@@ -89,20 +95,20 @@ public class BinaryUtils {
      * @param mod is mod
      * @return Long Pow Action by mod
      */
-    public static BinaryStepAction<Long> createLongMultiplyAction(final long mod) {
-        return new BinaryStepAction<Long>() {
+    public static LongBinaryStepAction createLongMultiplyAction(final long mod) {
+        return new LongBinaryStepAction() {
             @Override
-            public Long nextNumber(Long number) {
+            public long nextNumber(long number) {
                 return (number + number) % mod;
             }
 
             @Override
-            public Long operator(Long result, Long number) {
+            public long operator(long result, long number) {
                 return (result + number) % mod;
             }
 
             @Override
-            public Long zeroResult() {
+            public long zeroResult() {
                 return 0L;
             }
         };
